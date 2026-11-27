@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>請求書スキャン</title>
+<title>領収スキャン</title>
+<meta name="apple-mobile-web-app-title" content="領収スキャン">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1e40af">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   html,body{margin:0;height:100%}
   body{font-family:sans-serif;background:#f5f7fa;color:#1a1a1a;text-align:center;
@@ -25,7 +30,7 @@
 </style>
 </head>
 <body>
-<h1>請求書スキャン</h1>
+<h1>領収スキャン</h1>
 <div id="view">
   <video id="video" autoplay playsinline muted></video>
   <div id="flash"></div>
@@ -59,7 +64,7 @@ async function startCamera() {
     if ('ImageCapture' in window) { try { imageCapture = new ImageCapture(track); } catch (e) {} }
     live = true;
     msg.style.display = 'none';
-    setStatus('請求書全体を映して「撮影する」を押してください');
+    setStatus('領収書全体を映して「撮影する」を押してください');
   } catch (e) {
     live = false;
     msg.style.display = 'flex';
@@ -120,7 +125,7 @@ function send(dataUrl) {
       sent++;
       li.innerHTML = '<span class="ok">' + n + '枚目:送信しました</span>';
       document.getElementById('count').textContent = '送信済み:' + sent + '枚';
-      setStatus('送信しました。次の請求書を撮影できます');
+      setStatus('送信しました。次の領収書を撮影できます');
     })
     .catch(() => {
       li.innerHTML = '<span class="ng">' + n + '枚目:送信に失敗しました。もう一度撮影してください</span>';
